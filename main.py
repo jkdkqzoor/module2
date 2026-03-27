@@ -5,6 +5,16 @@ from game.score import ScoreHandler
 
 
 def create_player():
+    """
+    Create a new player and select game mode.
+
+    Prompts the user to enter a name and choose a valid game mode.
+
+    Returns:
+        tuple: (Player, str) where:
+            - Player: created player instance
+            - str: selected game mode
+    """
     name = input("Enter your name: ")
 
     while True:
@@ -14,22 +24,37 @@ def create_player():
 
 
 def play_game():
+    """
+    Initialize and start a new game session.
+    """
     player, mode = create_player()
     game = Game(player, mode)
     game.play()
 
 
 def show_scores():
+    """
+    Display saved player scores.
+    """
     handler = ScoreHandler(SCORE_FILE)
     handler.display()
 
 
 def exit_game():
+    """
+    Exit the game application.
+    """
     print("Goodbye!")
     exit()
 
 
 def main():
+    """
+    Entry point of the application.
+
+    Displays the main menu and handles user input
+    for navigating between game options.
+    """
     while True:
         print("\n1. Play")
         print("2. Show scores")
